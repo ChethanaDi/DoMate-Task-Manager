@@ -1,23 +1,646 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>DoMate | Smart Daily Task Manager</title>
 
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
 </head>
 
 <body>
 
-    <div class="welcome">
-        <h1>DoMate</h1>
-        <p>Your daily productivity companion.</p>
-        <button id="start-btn">Let's Get Started</button>
+    <div class="app-container">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-list-check"></i>
+
+                <div>
+                    <h1>DoMate</h1>
+                    <p>Plan. Focus. Achieve.</p>
+                </div>
+            </div>
+
+            <nav class="navigation">
+
+                <h4>MENU</h4>
+
+                <button class="nav-link active"
+                    data-view="dashboard" type="button">
+
+                    <i class="fa-solid fa-table-columns"></i>
+                    <span>Dashboard</span>
+
+                </button>
+
+                <button class="nav-link"
+                    data-view="all" type="button">
+
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>All Tasks</span>
+
+                </button>
+
+                <button class="nav-link"
+                    data-view="calendar" type="button">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Calendar</span>
+
+                </button>
+
+                <button class="nav-link"
+                    data-view="pending" type="button">
+
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Pending</span>
+
+                </button>
+
+                <button class="nav-link"
+                    data-view="completed" type="button">
+
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Completed</span>
+
+                </button>
+
+                <button class="nav-link"
+                    data-view="overdue" type="button">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Overdue</span>
+
+                </button>
+
+            </nav>
+
+            <!-- Categories -->
+
+            <div class="sidebar-categories">
+
+                <h4>CATEGORIES</h4>
+
+                <button class="category-link"
+                    data-category="Education" type="button">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Education
+
+                </button>
+
+                <button class="category-link"
+                    data-category="Work" type="button">
+
+                    <i class="fa-solid fa-briefcase"></i>
+                    Work
+
+                </button>
+
+                <button class="category-link"
+                    data-category="Personal" type="button">
+
+                    <i class="fa-solid fa-user"></i>
+                    Personal
+
+                </button>
+
+                <button class="category-link"
+                    data-category="Other" type="button">
+
+                    <i class="fa-solid fa-layer-group"></i>
+                    Other
+
+                </button>
+
+            </div>
+
+            <div class="sidebar-footer">
+
+                <i class="fa-solid fa-code"></i>
+                <p>DoMate &copy; 2026</p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+
+        <main class="main-content">
+
+            <!-- Header -->
+
+            <header class="dashboard-header">
+
+                <div class="header-left">
+
+                    <button class="menu-toggle"
+                        id="menu-toggle"
+                        aria-label="Toggle navigation"
+                        type="button">
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+                    <div>
+                        <h2 id="page-title">My Dashboard</h2>
+                        <p id="greeting">
+                            Let's make today productive!
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="header-right">
+
+                    <div class="current-date">
+
+                        <i class="fa-solid fa-calendar-day"></i>
+                        <span id="current-date"></span>
+
+                    </div>
+
+                    <button class="new-task-btn"
+                        id="new-task-btn" type="button">
+
+                        <i class="fa-solid fa-plus"></i>
+                        New Task
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= STATISTICS ================= -->
+
+            <section class="statistics">
+
+                <div class="stat-card total-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Tasks</p>
+                        <h2 id="total-count">0</h2>
+                    </div>
+
+                </div>
+
+                <div class="stat-card completed-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <p>Completed</p>
+                        <h2 id="completed-count">0</h2>
+                    </div>
+
+                </div>
+
+                <div class="stat-card pending-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <p>Pending</p>
+                        <h2 id="pending-count">0</h2>
+                    </div>
+
+                </div>
+
+                <div class="stat-card overdue-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <div>
+                        <p>Overdue</p>
+                        <h2 id="overdue-count">0</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= PROGRESS ================= -->
+
+            <section class="progress-section">
+
+                <div class="progress-header">
+
+                    <div>
+                        <h3>Task Progress</h3>
+                        <p id="progress-message">
+                            Complete your tasks to track your progress.
+                        </p>
+                    </div>
+
+                    <span id="progress-percentage">0%</span>
+
+                </div>
+
+                <div class="progress-track"
+                    role="progressbar"
+                    aria-label="Task completion progress"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0">
+
+                    <div class="progress-fill"
+                        id="progress-fill"></div>
+
+                </div>
+
+            </section>
+
+
+            <div class="dashboard-grid">
+
+                <div class="task-column">
+
+                    <!-- ================= TASK FORM ================= -->
+
+                    <section class="task-form-section"
+                        id="task-form-section">
+
+                        <div class="section-heading">
+
+                            <i class="fa-solid fa-square-plus"></i>
+                            <h3 id="form-heading">Create New Task</h3>
+
+                        </div>
+
+                        <form id="task-form">
+
+                            <input type="hidden" id="edit-task-id">
+
+                            <div class="form-group">
+
+                                <label for="task-title">
+                                    Task Title
+                                </label>
+
+                                <input type="text"
+                                    id="task-title"
+                                    placeholder="What needs to be done?"
+                                    maxlength="120"
+                                    required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="task-description">
+                                    Description
+                                </label>
+
+                                <textarea id="task-description"
+                                    placeholder="Enter task details..."
+                                    rows="3"
+                                    maxlength="500"></textarea>
+
+                            </div>
+
+                            <div class="form-row">
+
+                                <div class="form-group">
+
+                                    <label for="task-category">
+                                        Category
+                                    </label>
+
+                                    <select id="task-category">
+
+                                        <option value="Education">
+                                            Education
+                                        </option>
+
+                                        <option value="Work">
+                                            Work
+                                        </option>
+
+                                        <option value="Personal">
+                                            Personal
+                                        </option>
+
+                                        <option value="Other">
+                                            Other
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="task-priority">
+                                        Priority
+                                    </label>
+
+                                    <select id="task-priority">
+
+                                        <option value="Low">
+                                            Low
+                                        </option>
+
+                                        <option value="Medium" selected>
+                                            Medium
+                                        </option>
+
+                                        <option value="High">
+                                            High
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="task-date">
+                                    Due Date
+                                </label>
+
+                                <input type="date" id="task-date">
+
+                            </div>
+
+                            <div class="form-actions">
+
+                                <button type="submit"
+                                    class="add-task-btn"
+                                    id="submit-task-btn">
+
+                                    <i class="fa-solid fa-plus"></i>
+                                    Add Task
+
+                                </button>
+
+                                <button type="button"
+                                    class="cancel-btn"
+                                    id="cancel-edit-btn"
+                                    hidden>
+
+                                    Cancel
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </section>
+
+
+                    <!-- ================= TASK LIST ================= -->
+
+                    <section class="task-list-section"
+                        id="task-list-section">
+
+                        <div class="section-heading">
+
+                            <i class="fa-solid fa-list-check"></i>
+                            <h3>My Tasks</h3>
+
+                        </div>
+
+                        <div class="task-controls">
+
+                            <div class="search-box">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                <input type="search"
+                                    id="search-task"
+                                    aria-label="Search tasks"
+                                    placeholder="Search tasks...">
+
+                            </div>
+
+                            <select id="filter-priority"
+                                aria-label="Filter by priority">
+
+                                <option value="all">
+                                    All Priorities
+                                </option>
+
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+
+                            </select>
+
+                            <select id="sort-tasks"
+                                aria-label="Sort tasks">
+
+                                <option value="newest">
+                                    Newest First
+                                </option>
+
+                                <option value="oldest">
+                                    Oldest First
+                                </option>
+
+                                <option value="deadline">
+                                    Due Date
+                                </option>
+
+                                <option value="priority">
+                                    Priority
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="filter-tabs">
+
+                            <button class="filter-btn active"
+                                data-filter="all" type="button">
+                                All Tasks
+                            </button>
+
+                            <button class="filter-btn"
+                                data-filter="pending" type="button">
+                                Pending
+                            </button>
+
+                            <button class="filter-btn"
+                                data-filter="completed" type="button">
+                                Completed
+                            </button>
+
+                        </div>
+
+                        <!-- Tasks generated using JavaScript -->
+
+                        <div class="task-list" id="task-list">
+
+                            <div class="empty-state">
+
+                                <i class="fa-solid fa-clipboard-list"></i>
+
+                                <h3>No Tasks Yet</h3>
+
+                                <p>Add your first task to get started.</p>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- ================= RIGHT COLUMN ================= -->
+
+                <div class="right-column">
+
+                    <!-- Calendar -->
+
+                    <section class="calendar-section"
+                        id="calendar-section">
+
+                        <div class="section-heading">
+
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <h3>Calendar</h3>
+
+                        </div>
+
+                        <div class="calendar-header">
+
+                            <button id="prev-month"
+                                aria-label="Previous month"
+                                type="button">
+
+                                <i class="fa-solid fa-chevron-left"></i>
+
+                            </button>
+
+                            <h4 id="calendar-month"></h4>
+
+                            <button id="next-month"
+                                aria-label="Next month"
+                                type="button">
+
+                                <i class="fa-solid fa-chevron-right"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="calendar-weekdays">
+
+                            <span>Sun</span>
+                            <span>Mon</span>
+                            <span>Tue</span>
+                            <span>Wed</span>
+                            <span>Thu</span>
+                            <span>Fri</span>
+                            <span>Sat</span>
+
+                        </div>
+
+                        <div class="calendar-days"
+                            id="calendar-days"></div>
+
+                    </section>
+
+
+                    <!-- Upcoming Deadlines -->
+
+                    <section class="upcoming-section">
+
+                        <div class="section-heading">
+
+                            <i class="fa-solid fa-bell"></i>
+                            <h3>Upcoming Deadlines</h3>
+
+                        </div>
+
+                        <div id="upcoming-tasks">
+
+                            <p>No upcoming deadlines.</p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Motivation -->
+
+                    <section class="motivation-card">
+
+                        <i class="fa-solid fa-bolt"></i>
+
+                        <h3>Stay Productive!</h3>
+
+                        <p>
+                            Small steps every day lead to big achievements.
+                        </p>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+
+            <footer class="main-footer">
+
+                <p>
+                    DoMate — Your daily productivity companion.
+                </p>
+
+            </footer>
+
+        </main>
+
     </div>
+
+    <!-- Notifications -->
+
+    <div id="toast-container"
+        class="toast-container"
+        aria-live="polite"></div>
+
+    <!-- JavaScript -->
 
     <script src="script.js"></script>
 
 </body>
+
 </html>
