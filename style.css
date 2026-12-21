@@ -1460,3 +1460,231 @@ select:focus-visible,
     }
 
 }
+
+/* ==================================================
+          PHASE 07: NAVIGATION AND DEADLINES
+================================================== */
+
+
+/* ================= ACTIVE NAVIGATION ================= */
+
+.nav-link.active,
+.category-link.active {
+
+    color: var(--primary);
+
+    background: rgba(0, 217, 165, 0.12);
+
+    box-shadow: inset 3px 0 var(--primary);
+
+}
+
+
+/* ================= OVERDUE TASK ================= */
+
+.task-card.overdue-task {
+
+    border-left-color: var(--danger);
+
+    background-color: rgba(255, 100, 124, 0.025);
+
+}
+
+
+/* ================= TASK DUE TODAY ================= */
+
+.task-card.due-today-task {
+
+    border-left-color: var(--warning);
+
+}
+
+
+/* ================= DEADLINE BADGES ================= */
+
+.task-deadline.overdue {
+
+    background: rgba(255, 100, 124, 0.12);
+
+    color: var(--danger);
+
+}
+
+.task-deadline.due-today {
+
+    background: rgba(255, 181, 71, 0.12);
+
+    color: var(--warning);
+
+}
+
+.task-deadline.upcoming {
+
+    background: rgba(56, 189, 248, 0.08);
+
+    color: var(--secondary);
+
+}
+
+.task-deadline.finished {
+
+    background: rgba(0, 217, 165, 0.08);
+
+    color: var(--primary);
+
+}
+
+
+/* ================= UPCOMING TASKS ================= */
+
+#upcoming-tasks {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+.upcoming-task {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    padding: 12px;
+
+    transition: 0.3s ease;
+
+}
+
+.upcoming-task:hover {
+
+    border-color: var(--primary);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ================= DATE BOX ================= */
+
+.upcoming-date {
+
+    width: 46px;
+
+    min-height: 50px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: rgba(56, 189, 248, 0.1);
+
+    color: var(--secondary);
+
+    border-radius: 8px;
+
+}
+
+.upcoming-date strong {
+
+    font-size: 20px;
+
+    font-weight: 600;
+
+}
+
+.upcoming-date span {
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+
+}
+
+
+/* ================= UPCOMING TASK DETAILS ================= */
+
+.upcoming-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.upcoming-info h4 {
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+
+}
+
+.upcoming-info p {
+
+    font-size: 10px;
+
+    padding: 0;
+
+    margin-top: 5px;
+
+    color: var(--muted);
+
+}
+
+
+/* ================= DUE TODAY STYLE ================= */
+
+.upcoming-task.today {
+
+    border-color: rgba(255, 181, 71, 0.25);
+
+}
+
+.upcoming-task.today .upcoming-date {
+
+    background: rgba(255, 181, 71, 0.1);
+
+    color: var(--warning);
+
+}
+
+.upcoming-task.today .upcoming-info p {
+
+    color: var(--warning);
+
+}
+
+
+/* ================= DISABLED CONTROLS ================= */
+
+button:disabled,
+
+select:disabled,
+
+input:disabled {
+
+    cursor: not-allowed;
+
+    opacity: 0.6;
+
+}

@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    //                  LOCAL STORAGE KEY
+    //                  LOCAL STORAGE
     // ==================================================
 
     const STORAGE_KEY = "domate_tasks";
@@ -13,7 +13,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    //                    HTML ELEMENTS
+    //                  FILTER VARIABLES
+    // ==================================================
+
+    let currentStatus = "all";
+
+    let currentCategory = "all";
+
+    let currentPriority = "all";
+
+
+    // ==================================================
+    //                  HTML ELEMENTS
     // ==================================================
 
     const taskForm = document.getElementById("task-form");
@@ -53,9 +64,18 @@ document.addEventListener("DOMContentLoaded", function () {
     const taskFormSection =
         document.getElementById("task-form-section");
 
+    const taskListSection =
+        document.getElementById("task-list-section");
+
+    const priorityFilter =
+        document.getElementById("filter-priority");
+
+    const pageTitle =
+        document.getElementById("page-title");
+
 
     // ==================================================
-    //                    CURRENT DATE
+    //                  DATE AND GREETING
     // ==================================================
 
     const today = new Date();
@@ -69,11 +89,6 @@ document.addEventListener("DOMContentLoaded", function () {
             day: "numeric"
 
         });
-
-
-    // ==================================================
-    //                   DYNAMIC GREETING
-    // ==================================================
 
     const hour = today.getHours();
 
@@ -98,15 +113,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    //                   MOBILE SIDEBAR
+    //                  MOBILE SIDEBAR
     // ==================================================
 
     const sidebar = document.getElementById("sidebar");
 
     const menuToggle =
         document.getElementById("menu-toggle");
-
-    menuToggle.setAttribute("aria-expanded", "false");
 
     menuToggle.addEventListener("click", function () {
 
@@ -115,9 +128,6 @@ document.addEventListener("DOMContentLoaded", function () {
         menuToggle.setAttribute("aria-expanded", isOpen);
 
     });
-
-
-    // Close sidebar when clicking outside
 
     document.addEventListener("click", function (event) {
 
@@ -131,17 +141,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
         ) {
 
-            sidebar.classList.remove("open");
-
-            menuToggle.setAttribute("aria-expanded", "false");
+            closeSidebar();
 
         }
 
     });
 
+    function closeSidebar() {
+
+        sidebar.classList.remove("open");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+    }
+
 
     // ==================================================
-    //                   NEW TASK BUTTON
+    //                  NEW TASK BUTTON
     // ==================================================
 
     document.getElementById("new-task-btn")
@@ -152,6 +168,7 @@ document.addEventListener("DOMContentLoaded", function () {
             taskFormSection.scrollIntoView({
 
                 behavior: "smooth",
+
                 block: "start"
 
             });
@@ -166,7 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    //                    FULL SCREEN
+    //                  FULL SCREEN
     // ==================================================
 
     const fullscreenBtn =
@@ -175,18 +192,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const fullscreenIcon =
         document.getElementById("fullscreen-icon");
 
-
     if (fullscreenBtn && fullscreenIcon) {
 
         if (!document.fullscreenEnabled) {
 
             fullscreenBtn.disabled = true;
 
-            fullscreenBtn.title =
-                "Full screen unavailable";
-
         }
-
 
         fullscreenBtn.addEventListener("click", async function () {
 
@@ -208,11 +220,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 console.error(error);
 
                 showToast(
-
-                    "Full screen mode is unavailable.",
-
+                    "Full screen unavailable.",
                     "error"
-
                 );
 
             }
@@ -241,9 +250,7 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             const label = isFullscreen
-
                 ? "Exit Full Screen"
-
                 : "Enter Full Screen";
 
             fullscreenBtn.title = label;
@@ -259,15 +266,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    //                 ADD OR UPDATE TASK
+    //                  ADD OR UPDATE TASK
     // ==================================================
 
     taskForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
-
-        // Get form values
 
         const title = titleInput.value.trim();
 
@@ -282,16 +287,13 @@ document.addEventListener("DOMContentLoaded", function () {
         const editingId = editTaskId.value;
 
 
-        // Validate task title
+        // Validate task
 
         if (title === "") {
 
             showToast(
-
                 "Please enter a task title.",
-
                 "error"
-
             );
 
             titleInput.focus();
@@ -300,7 +302,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-        let successMessage;
+        let message;
 
 
         // ================= UPDATE TASK =================
@@ -313,7 +315,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             });
 
-
             if (!task) {
 
                 showToast("Task not found.", "error");
@@ -323,9 +324,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
 
             }
-
-
-            // Update task details
 
             task.title = title;
 
@@ -337,12 +335,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             task.date = date;
 
-            successMessage = "Task updated successfully!";
+            message = "Task updated successfully!";
 
         }
 
 
-        // ================= ADD TASK =================
+        // ================= CREATE TASK =================
 
         else {
 
@@ -366,62 +364,152 @@ document.addEventListener("DOMContentLoaded", function () {
 
             };
 
-
-            // Ensure unique task ID
-
-            while (tasks.some(function (item) {
-
-                return item.id === newTask.id;
-
-            })) {
+            while (tasks.some(item => item.id === newTask.id)) {
 
                 newTask.id++;
 
             }
 
-
-            // Add task to array
-
             tasks.unshift(newTask);
 
-            successMessage = "Task added successfully!";
+            message = "Task added successfully!";
 
         }
 
 
-        // Save and refresh dashboard
+        // Show all tasks after saving
 
-        refreshDashboard(successMessage);
+        resetFilters();
+
+        refreshDashboard(message);
 
         resetTaskForm();
 
-
-        // Scroll to task list
-
-        document.getElementById("task-list-section")
-            .scrollIntoView({
-
-                behavior: "smooth",
-
-                block: "start"
-
-            });
+        scrollToTasks();
 
     });
 
 
     // ==================================================
-    //                    RENDER TASKS
+    //                  FILTER TASKS
+    // ==================================================
+
+    function getFilteredTasks() {
+
+        const todayString = getTodayString();
+
+        return tasks.filter(function (task) {
+
+
+            // Status filter
+
+            if (
+
+                currentStatus === "pending" &&
+
+                task.completed
+
+            ) {
+
+                return false;
+
+            }
+
+
+            if (
+
+                currentStatus === "completed" &&
+
+                !task.completed
+
+            ) {
+
+                return false;
+
+            }
+
+
+            if (currentStatus === "overdue") {
+
+                if (
+
+                    task.completed ||
+
+                    !task.date ||
+
+                    task.date >= todayString
+
+                ) {
+
+                    return false;
+
+                }
+
+            }
+
+
+            // Category filter
+
+            if (
+
+                currentCategory !== "all" &&
+
+                task.category !== currentCategory
+
+            ) {
+
+                return false;
+
+            }
+
+
+            // Priority filter
+
+            if (
+
+                currentPriority !== "all" &&
+
+                task.priority !== currentPriority
+
+            ) {
+
+                return false;
+
+            }
+
+            return true;
+
+        });
+
+    }
+
+
+    // ==================================================
+    //                  RENDER TASKS
     // ==================================================
 
     function renderTasks() {
 
         taskList.innerHTML = "";
 
+        const filteredTasks = getFilteredTasks();
+
 
         // Empty state
 
-        if (tasks.length === 0) {
+        if (filteredTasks.length === 0) {
+
+            const heading = tasks.length === 0
+
+                ? "No Tasks Yet"
+
+                : "No Matching Tasks";
+
+            const message = tasks.length === 0
+
+                ? "Add your first task to get started."
+
+                : "There are no tasks matching this filter.";
 
             taskList.innerHTML = `
 
@@ -429,11 +517,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     <i class="fa-solid fa-clipboard-list"></i>
 
-                    <h3>No Tasks Yet</h3>
+                    <h3>${heading}</h3>
 
-                    <p>
-                        Add your first task to get started.
-                    </p>
+                    <p>${message}</p>
 
                 </div>
 
@@ -444,9 +530,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // Display task cards
+        // Render filtered tasks
 
-        tasks.forEach(function (task) {
+        filteredTasks.forEach(function (task) {
 
             const card =
                 taskTemplate.content.cloneNode(true);
@@ -454,13 +540,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const taskCard =
                 card.querySelector(".task-card");
 
-
-            // Task ID
-
             taskCard.dataset.id = task.id;
-
-
-            // Priority border
 
             taskCard.classList.add(
 
@@ -487,7 +567,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 !task.description;
 
 
-            // ================= CATEGORY =================
+            // Category
 
             const categoryBadge =
                 card.querySelector(".task-category");
@@ -501,8 +581,6 @@ document.addEventListener("DOMContentLoaded", function () {
             card.querySelector(".category-text")
                 .textContent = task.category;
 
-
-            // Category icons
 
             const categoryIcons = {
 
@@ -523,28 +601,64 @@ document.addEventListener("DOMContentLoaded", function () {
                 (categoryIcons[task.category] || "fa-layer-group");
 
 
-            // ================= PRIORITY =================
+            // Priority
 
-            const priorityBadge =
-                card.querySelector(".task-priority");
+            card.querySelector(".task-priority")
+                .classList.add(
 
-            priorityBadge.classList.add(
+                    task.priority.toLowerCase()
 
-                task.priority.toLowerCase()
-
-            );
+                );
 
             card.querySelector(".priority-text")
                 .textContent = task.priority + " Priority";
 
 
-            // ================= DEADLINE =================
+            // ================= DEADLINE STATUS =================
 
-            card.querySelector(".deadline-text")
-                .textContent = formatDate(task.date);
+            const deadlineBadge =
+                card.querySelector(".task-deadline");
+
+            const deadlineText =
+                card.querySelector(".deadline-text");
+
+            const todayString = getTodayString();
+
+            deadlineText.textContent = formatDate(task.date);
 
 
-            // ================= COMPLETION =================
+            if (task.completed) {
+
+                taskCard.classList.add("completed");
+
+                deadlineBadge.classList.add("finished");
+
+            } else if (task.date && task.date < todayString) {
+
+                taskCard.classList.add("overdue-task");
+
+                deadlineBadge.classList.add("overdue");
+
+                deadlineText.textContent =
+
+                    formatDate(task.date) + " - Overdue";
+
+            } else if (task.date === todayString) {
+
+                taskCard.classList.add("due-today-task");
+
+                deadlineBadge.classList.add("due-today");
+
+                deadlineText.textContent = "Due Today";
+
+            } else if (task.date) {
+
+                deadlineBadge.classList.add("upcoming");
+
+            }
+
+
+            // ================= COMPLETE TASK =================
 
             const checkbox =
                 card.querySelector(".task-checkbox");
@@ -560,14 +674,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Complete task: " + task.title
 
             );
-
-
-            if (task.completed) {
-
-                taskCard.classList.add("completed");
-
-            }
-
 
             checkbox.addEventListener("change", function () {
 
@@ -604,7 +710,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
 
-            // Add card to task list
+            // Add task to list
 
             taskList.appendChild(card);
 
@@ -614,17 +720,315 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    //                     EDIT TASK
+    //                  SIDEBAR NAVIGATION
+    // ==================================================
+
+    const navLinks =
+        document.querySelectorAll(".nav-link");
+
+    const categoryLinks =
+        document.querySelectorAll(".category-link");
+
+    const filterButtons =
+        document.querySelectorAll(".filter-btn");
+
+
+    navLinks.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const view = button.dataset.view;
+
+
+            // Calendar will be implemented in Phase 08
+
+            if (view === "calendar") {
+
+                return;
+
+            }
+
+
+            // Reset category and priority
+
+            currentCategory = "all";
+
+            currentPriority = "all";
+
+            priorityFilter.value = "all";
+
+
+            // Set status filter
+
+            currentStatus = view === "dashboard"
+
+                ? "all"
+
+                : view;
+
+
+            // Update active navigation
+
+            clearActiveNavigation();
+
+            button.classList.add("active");
+
+
+            // Set page title
+
+            const titles = {
+
+                dashboard: "My Dashboard",
+
+                all: "All Tasks",
+
+                pending: "Pending Tasks",
+
+                completed: "Completed Tasks",
+
+                overdue: "Overdue Tasks"
+
+            };
+
+            pageTitle.textContent = titles[view];
+
+
+            // Display matching tasks
+
+            syncFilterTabs();
+
+            renderTasks();
+
+            closeSidebar();
+
+
+            if (view === "dashboard") {
+
+                window.scrollTo({
+
+                    top: 0,
+
+                    behavior: "smooth"
+
+                });
+
+            } else {
+
+                scrollToTasks();
+
+            }
+
+        });
+
+    });
+
+
+    // ==================================================
+    //                  CATEGORY FILTERING
+    // ==================================================
+
+    categoryLinks.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            currentCategory = button.dataset.category;
+
+            currentStatus = "all";
+
+            currentPriority = "all";
+
+            priorityFilter.value = "all";
+
+
+            clearActiveNavigation();
+
+            button.classList.add("active");
+
+            pageTitle.textContent =
+
+                currentCategory + " Tasks";
+
+
+            syncFilterTabs();
+
+            renderTasks();
+
+            closeSidebar();
+
+            scrollToTasks();
+
+        });
+
+    });
+
+
+    // ==================================================
+    //                  FILTER TABS
+    // ==================================================
+
+    filterButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            currentStatus = button.dataset.filter;
+
+            clearActiveNavigation();
+
+
+            // Keep category highlighted if selected
+
+            if (currentCategory !== "all") {
+
+                const categoryButton =
+                    document.querySelector(
+
+                        `.category-link[data-category="${currentCategory}"]`
+
+                    );
+
+                if (categoryButton) {
+
+                    categoryButton.classList.add("active");
+
+                }
+
+                pageTitle.textContent =
+                    currentCategory + " Tasks";
+
+            } else {
+
+                const navButton = document.querySelector(
+
+                    `.nav-link[data-view="${currentStatus}"]`
+
+                );
+
+                if (navButton) {
+
+                    navButton.classList.add("active");
+
+                }
+
+                const titles = {
+
+                    all: "All Tasks",
+
+                    pending: "Pending Tasks",
+
+                    completed: "Completed Tasks"
+
+                };
+
+                pageTitle.textContent = titles[currentStatus];
+
+            }
+
+
+            syncFilterTabs();
+
+            renderTasks();
+
+        });
+
+    });
+
+
+    // ==================================================
+    //                  PRIORITY FILTER
+    // ==================================================
+
+    priorityFilter.addEventListener("change", function () {
+
+        currentPriority = priorityFilter.value;
+
+        renderTasks();
+
+    });
+
+
+    // ==================================================
+    //                  FILTER HELPER FUNCTIONS
+    // ==================================================
+
+    function clearActiveNavigation() {
+
+        navLinks.forEach(function (button) {
+
+            button.classList.remove("active");
+
+        });
+
+        categoryLinks.forEach(function (button) {
+
+            button.classList.remove("active");
+
+        });
+
+    }
+
+
+    function syncFilterTabs() {
+
+        filterButtons.forEach(function (button) {
+
+            button.classList.toggle(
+
+                "active",
+
+                button.dataset.filter === currentStatus
+
+            );
+
+        });
+
+    }
+
+
+    function resetFilters() {
+
+        currentStatus = "all";
+
+        currentCategory = "all";
+
+        currentPriority = "all";
+
+        priorityFilter.value = "all";
+
+        pageTitle.textContent = "My Dashboard";
+
+        clearActiveNavigation();
+
+        document.querySelector(
+
+            '.nav-link[data-view="dashboard"]'
+
+        ).classList.add("active");
+
+        syncFilterTabs();
+
+    }
+
+
+    function scrollToTasks() {
+
+        taskListSection.scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "start"
+
+        });
+
+    }
+
+
+    // ==================================================
+    //                  EDIT TASK
     // ==================================================
 
     function editTask(id) {
 
-        const task = tasks.find(function (item) {
-
-            return item.id === id;
-
-        });
-
+        const task = tasks.find(item => item.id === id);
 
         if (!task) {
 
@@ -634,8 +1038,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-
-        // Fill task form
 
         editTaskId.value = task.id;
 
@@ -650,12 +1052,7 @@ document.addEventListener("DOMContentLoaded", function () {
         dateInput.value = task.date;
 
 
-        // Change form heading
-
         formHeading.textContent = "Edit Task";
-
-
-        // Change submit button
 
         submitTaskBtn.innerHTML = `
 
@@ -665,18 +1062,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         `;
 
-
-        // Show cancel button
-
         cancelEditBtn.hidden = false;
-
-
-        // Apply editing style
 
         taskFormSection.classList.add("editing-mode");
 
-
-        // Scroll to form
 
         taskFormSection.scrollIntoView({
 
@@ -686,27 +1075,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-        titleInput.focus({
-
-            preventScroll: true
-
-        });
+        titleInput.focus({ preventScroll: true });
 
     }
 
 
     // ==================================================
-    //                    DELETE TASK
+    //                  DELETE TASK
     // ==================================================
 
     function deleteTask(id) {
 
-        const task = tasks.find(function (item) {
-
-            return item.id === id;
-
-        });
-
+        const task = tasks.find(item => item.id === id);
 
         if (!task) {
 
@@ -715,9 +1095,6 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
 
         }
-
-
-        // Ask for confirmation
 
         const confirmed = confirm(
 
@@ -729,7 +1106,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         );
 
-
         if (!confirmed) {
 
             return;
@@ -737,16 +1113,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // Remove task from array
+        tasks = tasks.filter(item => item.id !== id);
 
-        tasks = tasks.filter(function (item) {
-
-            return item.id !== id;
-
-        });
-
-
-        // Reset form if deleting the task being edited
 
         if (editTaskId.value === String(id)) {
 
@@ -755,25 +1123,18 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // Save updated tasks
-
         refreshDashboard("Task deleted successfully!");
 
     }
 
 
     // ==================================================
-    //              COMPLETE / UNCOMPLETE TASK
+    //                  COMPLETE TASK
     // ==================================================
 
     function toggleTaskCompletion(id) {
 
-        const task = tasks.find(function (item) {
-
-            return item.id === id;
-
-        });
-
+        const task = tasks.find(item => item.id === id);
 
         if (!task) {
 
@@ -784,12 +1145,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // Toggle completion status
-
         task.completed = !task.completed;
-
-
-        // Save completion status
 
         const message = task.completed
 
@@ -803,7 +1159,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    //                   RESET TASK FORM
+    //                  RESET FORM
     // ==================================================
 
     function resetTaskForm() {
@@ -829,10 +1185,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // ==================================================
-    //                   CANCEL EDITING
-    // ==================================================
-
     cancelEditBtn.addEventListener("click", function () {
 
         resetTaskForm();
@@ -843,8 +1195,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    //                     FORMAT DATE
+    //                  DATE HELPER FUNCTIONS
     // ==================================================
+
+    function getTodayString() {
+
+        const now = new Date();
+
+        return now.getFullYear() + "-" +
+
+            String(now.getMonth() + 1).padStart(2, "0") + "-" +
+
+            String(now.getDate()).padStart(2, "0");
+
+    }
+
 
     function formatDate(dateString) {
 
@@ -854,11 +1219,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
-        const date = new Date(
-
-            dateString + "T00:00:00"
-
-        );
+        const date = new Date(dateString + "T00:00:00");
 
         return date.toLocaleDateString("en-US", {
 
@@ -873,48 +1234,193 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    function getDayDifference(dateString) {
+
+        const parts = dateString.split("-").map(Number);
+
+        const target = Date.UTC(
+
+            parts[0],
+
+            parts[1] - 1,
+
+            parts[2]
+
+        );
+
+        const now = new Date();
+
+        const current = Date.UTC(
+
+            now.getFullYear(),
+
+            now.getMonth(),
+
+            now.getDate()
+
+        );
+
+        return Math.round((target - current) / 86400000);
+
+    }
+
+
+    // ==================================================
+    //                  UPCOMING DEADLINES
+    // ==================================================
+
+    function renderUpcomingTasks() {
+
+        const upcomingContainer =
+            document.getElementById("upcoming-tasks");
+
+        upcomingContainer.innerHTML = "";
+
+        const todayString = getTodayString();
+
+
+        // Find unfinished tasks due today or later
+
+        const upcoming = tasks.filter(function (task) {
+
+            return (
+
+                !task.completed &&
+
+                task.date &&
+
+                task.date >= todayString
+
+            );
+
+        });
+
+
+        // Sort by nearest date
+
+        upcoming.sort(function (a, b) {
+
+            return a.date.localeCompare(b.date);
+
+        });
+
+
+        // Empty state
+
+        if (upcoming.length === 0) {
+
+            const message = document.createElement("p");
+
+            message.textContent = "No upcoming deadlines.";
+
+            upcomingContainer.appendChild(message);
+
+            return;
+
+        }
+
+
+        // Display the five nearest deadlines
+
+        upcoming.slice(0, 5).forEach(function (task) {
+
+            const card = document.createElement("div");
+
+            card.className = "upcoming-task";
+
+
+            const deadline =
+                new Date(task.date + "T00:00:00");
+
+            const daysLeft = getDayDifference(task.date);
+
+
+            // Date box
+
+            const dateBox = document.createElement("div");
+
+            dateBox.className = "upcoming-date";
+
+
+            const day = document.createElement("strong");
+
+            day.textContent = deadline.getDate();
+
+
+            const month = document.createElement("span");
+
+            month.textContent = deadline.toLocaleDateString(
+
+                "en-US",
+
+                { month: "short" }
+
+            );
+
+            dateBox.append(day, month);
+
+
+            // Task information
+
+            const info = document.createElement("div");
+
+            info.className = "upcoming-info";
+
+
+            const title = document.createElement("h4");
+
+            title.textContent = task.title;
+
+
+            const countdown = document.createElement("p");
+
+            if (daysLeft === 0) {
+
+                countdown.textContent = "Due Today";
+
+                card.classList.add("today");
+
+            } else if (daysLeft === 1) {
+
+                countdown.textContent = "Due Tomorrow";
+
+            } else {
+
+                countdown.textContent =
+
+                    "In " + daysLeft + " days";
+
+            }
+
+
+            info.append(title, countdown);
+
+            card.append(dateBox, info);
+
+            upcomingContainer.appendChild(card);
+
+        });
+
+    }
+
+
     // ==================================================
     //                  UPDATE STATISTICS
     // ==================================================
 
     function updateStatistics() {
 
-
-        // Total tasks
-
         const total = tasks.length;
 
+        const completed = tasks.filter(
 
-        // Completed tasks
+            task => task.completed
 
-        const completed = tasks.filter(function (task) {
-
-            return task.completed;
-
-        }).length;
-
-
-        // Pending tasks
+        ).length;
 
         const pending = total - completed;
 
-
-        // Current local date
-
-        const now = new Date();
-
-        const todayString =
-
-            now.getFullYear() + "-" +
-
-            String(now.getMonth() + 1)
-                .padStart(2, "0") + "-" +
-
-            String(now.getDate())
-                .padStart(2, "0");
-
-
-        // Overdue tasks
+        const todayString = getTodayString();
 
         const overdue = tasks.filter(function (task) {
 
@@ -931,8 +1437,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }).length;
 
 
-        // Update statistics cards
-
         document.getElementById("total-count")
             .textContent = total;
 
@@ -945,8 +1449,6 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("overdue-count")
             .textContent = overdue;
 
-
-        // Calculate progress
 
         const percentage = total === 0
 
@@ -967,19 +1469,13 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("progress-message")
             .textContent =
 
-            completed +
-
-            " of " +
-
-            total +
-
-            " tasks completed.";
+                completed + " of " + total + " tasks completed.";
 
     }
 
 
     // ==================================================
-    //                 TOAST NOTIFICATIONS
+    //                  TOAST NOTIFICATIONS
     // ==================================================
 
     function showToast(message, type = "success") {
@@ -991,7 +1487,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         toast.className = "toast " + type;
 
-
         const icon = document.createElement("i");
 
         icon.className = type === "error"
@@ -1000,20 +1495,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             : "fa-solid fa-circle-check";
 
-
         const text = document.createElement("span");
 
         text.textContent = message;
 
-
-        toast.appendChild(icon);
-
-        toast.appendChild(text);
+        toast.append(icon, text);
 
         container.appendChild(toast);
-
-
-        // Remove after 3 seconds
 
         setTimeout(function () {
 
@@ -1025,11 +1513,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    //              PHASE 06: LOCAL STORAGE
+    //                  LOCAL STORAGE
     // ==================================================
-
-
-    // ================= SAVE TASKS =================
 
     function saveTasks() {
 
@@ -1042,8 +1527,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 JSON.stringify(tasks)
 
             );
-
-            console.log("DoMate tasks saved successfully!");
 
             return true;
 
@@ -1058,8 +1541,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // ================= LOAD TASKS =================
-
     function loadTasks() {
 
         try {
@@ -1067,33 +1548,19 @@ document.addEventListener("DOMContentLoaded", function () {
             const savedTasks =
                 localStorage.getItem(STORAGE_KEY);
 
-
-            // No saved tasks
-
             if (!savedTasks) {
 
                 return [];
 
             }
 
-
-            // Convert JSON into array
-
             const parsedTasks = JSON.parse(savedTasks);
 
-
-            // Validate storage data
-
             if (!Array.isArray(parsedTasks)) {
-
-                console.error("Invalid saved task data.");
 
                 return [];
 
             }
-
-
-            // Restore valid task records
 
             return parsedTasks.filter(function (task) {
 
@@ -1119,7 +1586,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         } catch (error) {
 
-            console.error("Error loading saved tasks:", error);
+            console.error("Error loading tasks:", error);
 
             return [];
 
@@ -1128,24 +1595,20 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // ================= REFRESH DASHBOARD =================
+    // ==================================================
+    //                  REFRESH DASHBOARD
+    // ==================================================
 
     function refreshDashboard(message) {
 
-
-        // Save tasks
-
         const saved = saveTasks();
-
-
-        // Update interface
 
         renderTasks();
 
         updateStatistics();
 
+        renderUpcomingTasks();
 
-        // Show appropriate notification
 
         if (saved) {
 
@@ -1167,20 +1630,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    //              PENDING PHASE FEATURES
+    //                  PHASE 08 FEATURES
     // ==================================================
+
+    // Search, sorting and calendar are not implemented yet.
 
     const pendingControls = document.querySelectorAll(
 
-        ".nav-link:not([data-view='dashboard']), " +
-
-        ".category-link, " +
-
-        ".filter-btn, " +
+        '.nav-link[data-view="calendar"], ' +
 
         "#search-task, " +
-
-        "#filter-priority, " +
 
         "#sort-tasks, " +
 
@@ -1190,47 +1649,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
     );
 
+
     pendingControls.forEach(function (control) {
 
         control.disabled = true;
 
-        control.title = "Available in an upcoming phase";
-
-        control.style.cursor = "not-allowed";
-
-    });
-
-
-    // Dashboard navigation
-
-    document.querySelector(
-        '.nav-link[data-view="dashboard"]'
-    ).addEventListener("click", function () {
-
-        window.scrollTo({
-
-            top: 0,
-
-            behavior: "smooth"
-
-        });
-
-        sidebar.classList.remove("open");
-
-        menuToggle.setAttribute("aria-expanded", "false");
+        control.title = "Available in Phase 08";
 
     });
 
 
     // ==================================================
-    //               INITIALIZE APPLICATION
+    //                  INITIALIZE APPLICATION
     // ==================================================
 
     renderTasks();
 
     updateStatistics();
 
-    console.log("Restored tasks:", tasks.length);
+    renderUpcomingTasks();
 
+    syncFilterTabs();
 
-}); // End of DOMContentLoaded
+    console.log("Phase 07 successfully loaded!");
+
+});
