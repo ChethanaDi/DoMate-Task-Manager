@@ -1864,6 +1864,434 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+    // ==================================================
+//              PHASE 09: PRODUCTIVITY ANALYTICS
+// ==================================================
+
+function renderAnalytics() {
+
+
+    // ==================================================
+    //                  COMPLETION RATE
+    // ==================================================
+
+    const total = tasks.length;
+
+    const completed = tasks.filter(
+
+        task => task.completed
+
+    ).length;
+
+
+    const percentage = total === 0
+
+        ? 0
+
+        : Math.round((completed / total) * 100);
+
+
+    // Update circular chart
+
+    const completionChart =
+        document.getElementById("completion-chart");
+
+    completionChart.style.setProperty(
+
+        "--completion",
+
+        percentage + "%"
+
+    );
+
+
+    document.getElementById("completion-chart-value")
+        .textContent = percentage + "%";
+
+
+    document.getElementById("completion-chart-caption")
+        .textContent =
+
+        completed + " of " + total + " tasks completed";
+
+
+    completionChart.setAttribute(
+
+        "aria-valuenow",
+
+        percentage
+
+    );
+
+
+    // ==================================================
+    //                  CATEGORY DISTRIBUTION
+    // ==================================================
+
+    const categoryChart =
+        document.getElementById("category-chart");
+
+    categoryChart.innerHTML = "";
+
+
+    const categories = [
+
+        {
+
+            name: "Education",
+
+            color: "#38BDF8",
+
+            icon: "fa-graduation-cap"
+
+        },
+
+        {
+
+            name: "Work",
+
+            color: "#00D9A5",
+
+            icon: "fa-briefcase"
+
+        },
+
+        {
+
+            name: "Personal",
+
+            color: "#FFB547",
+
+            icon: "fa-user"
+
+        },
+
+        {
+
+            name: "Other",
+
+            color: "#FF647C",
+
+            icon: "fa-layer-group"
+
+        }
+
+    ];
+
+
+    categories.forEach(function (category) {
+
+
+        // Count tasks in this category
+
+        const count = tasks.filter(
+
+            task => task.category === category.name
+
+        ).length;
+
+
+        // Calculate percentage
+
+        const categoryPercentage = total === 0
+
+            ? 0
+
+            : (count / total) * 100;
+
+
+        // Create category container
+
+        const item = document.createElement("div");
+
+        item.className = "category-chart-item";
+
+
+        // Category header
+
+        const header = document.createElement("div");
+
+        header.className = "category-chart-header";
+
+
+        // Category name
+
+        const name = document.createElement("span");
+
+        name.className = "category-chart-name";
+
+
+        // Category icon
+
+        const icon = document.createElement("i");
+
+        icon.className = "fa-solid " + category.icon;
+
+        icon.style.color = category.color;
+
+
+        const nameText = document.createElement("span");
+
+        nameText.textContent = category.name;
+
+        name.append(icon, nameText);
+
+
+        // Category count
+
+        const countText = document.createElement("span");
+
+        countText.className = "category-chart-count";
+
+        countText.style.color = category.color;
+
+        countText.textContent = count;
+
+
+        header.append(name, countText);
+
+
+        // Progress bar track
+
+        const track = document.createElement("div");
+
+        track.className = "category-bar-track";
+
+
+        // Progress bar fill
+
+        const fill = document.createElement("div");
+
+        fill.className = "category-bar-fill";
+
+        fill.style.width = categoryPercentage + "%";
+
+        fill.style.backgroundColor = category.color;
+
+
+        track.appendChild(fill);
+
+        item.append(header, track);
+
+        categoryChart.appendChild(item);
+
+    });
+
+
+    // ==================================================
+    //                  PRIORITY DISTRIBUTION
+    // ==================================================
+
+    const highCount = tasks.filter(
+
+        task => task.priority === "High"
+
+    ).length;
+
+
+    const mediumCount = tasks.filter(
+
+        task => task.priority === "Medium"
+
+    ).length;
+
+
+    const lowCount = tasks.filter(
+
+        task => task.priority === "Low"
+
+    ).length;
+
+
+    document.getElementById("high-priority-count")
+        .textContent = highCount;
+
+    document.getElementById("medium-priority-count")
+        .textContent = mediumCount;
+
+    document.getElementById("low-priority-count")
+        .textContent = lowCount;
+
+
+    // Calculate percentages
+
+    const highPercentage = total === 0
+
+        ? 0
+
+        : (highCount / total) * 100;
+
+
+    const mediumPercentage = total === 0
+
+        ? 0
+
+        : (mediumCount / total) * 100;
+
+
+    const lowPercentage = total === 0
+
+        ? 0
+
+        : (lowCount / total) * 100;
+
+
+    // Update distribution chart
+
+    document.getElementById("high-segment")
+        .style.width = highPercentage + "%";
+
+
+    document.getElementById("medium-segment")
+        .style.width = mediumPercentage + "%";
+
+
+    document.getElementById("low-segment")
+        .style.width = lowPercentage + "%";
+
+
+    // ==================================================
+    //                  TASKS DUE TODAY
+    // ==================================================
+
+    const todayString = getTodayString();
+
+
+    const dueToday = tasks.filter(function (task) {
+
+        return !task.completed &&
+
+            task.date === todayString;
+
+    }).length;
+
+
+    document.getElementById("due-today-count")
+        .textContent = dueToday;
+
+
+    // ==================================================
+    //                  TASKS DUE THIS WEEK
+    // ==================================================
+
+    const today = new Date();
+
+
+    // Calculate the end of the current week (Sunday)
+
+    const daysUntilSunday =
+
+        (7 - today.getDay()) % 7;
+
+
+    const weekEnd = new Date(
+
+        today.getFullYear(),
+
+        today.getMonth(),
+
+        today.getDate() + daysUntilSunday
+
+    );
+
+
+    const weekEndString = toDateString(weekEnd);
+
+
+    // Count unfinished tasks due today through Sunday
+
+    const dueThisWeek = tasks.filter(function (task) {
+
+        return !task.completed &&
+
+            task.date &&
+
+            task.date >= todayString &&
+
+            task.date <= weekEndString;
+
+    }).length;
+
+
+    document.getElementById("due-week-count")
+        .textContent = dueThisWeek;
+
+
+    // ==================================================
+    //                  MOTIVATIONAL MESSAGE
+    // ==================================================
+
+    const motivationHeading =
+        document.querySelector(".motivation-card h3");
+
+    const motivationText =
+        document.querySelector(".motivation-card p");
+
+
+    if (total === 0) {
+
+        motivationHeading.textContent =
+
+            "Ready to Get Started?";
+
+        motivationText.textContent =
+
+            "Create your first task and begin your productive journey.";
+
+    } else if (percentage === 100) {
+
+        motivationHeading.textContent =
+
+            "Outstanding Work!";
+
+        motivationText.textContent =
+
+            "You completed all your tasks. Take a moment to celebrate!";
+
+    } else if (percentage >= 75) {
+
+        motivationHeading.textContent =
+
+            "Amazing Progress!";
+
+        motivationText.textContent =
+
+            "You are getting closer to completing all your tasks.";
+
+    } else if (percentage >= 50) {
+
+        motivationHeading.textContent =
+
+            "Great Progress!";
+
+        motivationText.textContent =
+
+            "You have completed more of your tasks. Keep going!";
+
+    } else if (percentage >= 25) {
+
+        motivationHeading.textContent =
+
+            "Keep Moving Forward!";
+
+        motivationText.textContent =
+
+            "Every completed task brings you closer to your goals.";
+
+    } else {
+
+        motivationHeading.textContent =
+
+            "Every Task Counts!";
+
+        motivationText.textContent =
+
+            "Stay focused and take one task at a time.";
+
+    }
+
+}
+
 
     // ==================================================
     //                  DASHBOARD STATISTICS
@@ -1922,17 +2350,22 @@ document.addEventListener("DOMContentLoaded", function () {
             .setAttribute("aria-valuenow", percentage);
 
 
-        $("progress-message").textContent =
+       $("progress-message").textContent =
 
-            completed +
+    completed +
 
-            " of " +
+    " of " +
 
-            total +
+    total +
 
-            " tasks completed.";
+    " tasks completed.";
 
-    }
+
+// Update productivity analytics
+
+renderAnalytics();
+
+}
 
 
     // ==================================================
@@ -2107,6 +2540,5 @@ document.addEventListener("DOMContentLoaded", function () {
 
     syncFilterTabs();
 
-    console.log("DoMate Phase 08 successfully loaded!");
-
+   
 });

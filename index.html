@@ -325,6 +325,199 @@
 
             </section>
 
+            <!-- ==================================================
+                 PRODUCTIVITY ANALYTICS
+                ================================================== -->
+
+                <section class="analytics-section">
+
+                    <div class="section-heading">
+
+                        <i class="fa-solid fa-chart-pie"></i>
+
+                        <h3>Productivity Analytics</h3>
+
+                    </div>
+
+
+                    <div class="analytics-grid">
+
+
+                        <!-- ================= COMPLETION RATE ================= -->
+
+                        <div class="analytics-card">
+
+                            <h4>
+                                <i class="fa-solid fa-chart-pie"></i>
+                                Completion Rate
+                            </h4>
+
+
+                            <div class="completion-chart"
+                                id="completion-chart"
+                                role="progressbar"
+                                aria-label="Task completion rate"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                                aria-valuenow="0">
+
+                                <div class="completion-chart-inner">
+
+                                    <span id="completion-chart-value">
+                                        0%
+                                    </span>
+
+                                    <small>Completed</small>
+
+                                </div>
+
+                            </div>
+
+                            <p class="analytics-caption"
+                                id="completion-chart-caption">
+
+                                0 of 0 tasks completed
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- ================= CATEGORY DISTRIBUTION ================= -->
+
+                        <div class="analytics-card">
+
+                            <h4>
+
+                                <i class="fa-solid fa-layer-group"></i>
+
+                                Tasks by Category
+
+                            </h4>
+
+                            <div id="category-chart"
+                                class="category-chart">
+
+                                <!-- Generated using JavaScript -->
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ================= PRIORITY DISTRIBUTION ================= -->
+
+                        <div class="analytics-card">
+
+                            <h4>
+
+                                <i class="fa-solid fa-chart-simple"></i>
+
+                                Priority Distribution
+
+                            </h4>
+
+
+                            <div class="priority-chart"
+                                aria-hidden="true">
+
+                                <div class="priority-segment high-segment"
+                                    id="high-segment"></div>
+
+                                <div class="priority-segment medium-segment"
+                                    id="medium-segment"></div>
+
+                                <div class="priority-segment low-segment"
+                                    id="low-segment"></div>
+
+                            </div>
+
+
+                            <div class="priority-legend">
+
+                                <div>
+
+                                    <span class="priority-dot high-dot"></span>
+
+                                    <span>High</span>
+
+                                    <strong id="high-priority-count">0</strong>
+
+                                </div>
+
+                                <div>
+
+                                    <span class="priority-dot medium-dot"></span>
+
+                                    <span>Medium</span>
+
+                                    <strong id="medium-priority-count">0</strong>
+
+                                </div>
+
+                                <div>
+
+                                    <span class="priority-dot low-dot"></span>
+
+                                    <span>Low</span>
+
+                                    <strong id="low-priority-count">0</strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================= DEADLINE STATISTICS ================= -->
+
+                    <div class="deadline-statistics">
+
+
+                        <div class="deadline-stat-card">
+
+                            <div class="deadline-stat-icon today-icon">
+
+                                <i class="fa-solid fa-calendar-day"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p>Due Today</p>
+
+                                <h3 id="due-today-count">0</h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="deadline-stat-card">
+
+                            <div class="deadline-stat-icon week-icon">
+
+                                <i class="fa-solid fa-calendar-week"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p>Due This Week</p>
+
+                                <h3 id="due-week-count">0</h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
 
             <!-- ================= DASHBOARD GRID ================= -->
 
