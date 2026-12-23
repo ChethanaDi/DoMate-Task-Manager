@@ -139,56 +139,161 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==================================================
-    //                  MOBILE SIDEBAR
-    // ==================================================
+//              PHASE 10: MOBILE NAVIGATION
+// ==================================================
 
-    const sidebar = $("sidebar");
+const sidebar = $("sidebar");
 
-    const menuToggle = $("menu-toggle");
+const menuToggle = $("menu-toggle");
+
+const sidebarClose = $("sidebar-close");
+
+const sidebarOverlay = $("sidebar-overlay");
+
+const mobileScreen =
+    window.matchMedia("(max-width: 768px)");
 
 
-    function closeSidebar() {
+// ================= OPEN SIDEBAR =================
 
-        sidebar.classList.remove("open");
+function openSidebar() {
 
-        menuToggle.setAttribute(
-            "aria-expanded", "false"
-        );
+    if (!mobileScreen.matches) {
+
+        return;
 
     }
 
+    sidebar.inert = false;
 
-    menuToggle.addEventListener("click", function () {
+    sidebar.classList.add("open");
 
-        const isOpen =
-            sidebar.classList.toggle("open");
+    sidebarOverlay.hidden = false;
 
-        menuToggle.setAttribute(
-            "aria-expanded", isOpen
-        );
+    document.body.classList.add("mobile-menu-open");
 
-    });
+    menuToggle.setAttribute("aria-expanded", "true");
 
+    sidebarClose.focus();
 
-    document.addEventListener("click", function (event) {
-
-        if (
-
-            window.innerWidth <= 768 &&
-
-            !sidebar.contains(event.target) &&
-
-            !menuToggle.contains(event.target)
-
-        ) {
-
-            closeSidebar();
-
-        }
-
-    });
+}
 
 
+// ================= CLOSE SIDEBAR =================
+
+function closeSidebar(restoreFocus = false) {
+
+    sidebar.classList.remove("open");
+
+    sidebarOverlay.hidden = true;
+
+    document.body.classList.remove("mobile-menu-open");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+
+    if (
+
+        mobileScreen.matches &&
+
+        (
+
+            restoreFocus ||
+
+            sidebar.contains(document.activeElement)
+
+        )
+
+    ) {
+
+        menuToggle.focus();
+
+    }
+
+    sidebar.inert = mobileScreen.matches;
+
+}
+
+
+// ================= TOGGLE MOBILE MENU =================
+
+menuToggle.addEventListener("click", function () {
+
+    if (sidebar.classList.contains("open")) {
+
+        closeSidebar(true);
+
+    } else {
+
+        openSidebar();
+
+    }
+
+});
+
+
+// ================= CLOSE BUTTON =================
+
+sidebarClose.addEventListener("click", function () {
+
+    closeSidebar(true);
+
+});
+
+
+// ================= CLICK OUTSIDE MENU =================
+
+sidebarOverlay.addEventListener("click", function () {
+
+    closeSidebar(true);
+
+});
+
+
+// ================= ESCAPE KEY =================
+
+document.addEventListener("keydown", function (event) {
+
+    if (
+
+        event.key === "Escape" &&
+
+        sidebar.classList.contains("open")
+
+    ) {
+
+        closeSidebar(true);
+
+    }
+
+});
+
+
+// ================= RESPONSIVE SCREEN CHANGE =================
+
+function syncSidebarLayout() {
+
+    closeSidebar();
+
+    sidebar.inert = mobileScreen.matches;
+
+}
+
+
+mobileScreen.addEventListener(
+
+    "change",
+
+    syncSidebarLayout
+
+);
+
+
+// Initialize mobile sidebar
+
+syncSidebarLayout();
+
+    
     // ==================================================
     //                  NEW TASK BUTTON
     // ==================================================

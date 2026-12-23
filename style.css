@@ -2251,3 +2251,899 @@ input:disabled {
     }
 
 }
+
+/* ==================================================
+        PHASE 10: FINAL UI AND RESPONSIVE DESIGN
+================================================== */
+
+
+/* ================= GENERAL IMPROVEMENTS ================= */
+
+html {
+    scroll-padding-top: 20px;
+}
+
+body {
+    min-width: 0;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+button,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+textarea,
+input,
+select {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ================= CARD IMPROVEMENTS ================= */
+
+.stat-card,
+.progress-section,
+.analytics-section,
+.task-form-section,
+.task-list-section,
+.calendar-section,
+.upcoming-section,
+.motivation-card {
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+}
+
+.analytics-card,
+.stat-card,
+.deadline-stat-card {
+
+    min-width: 0;
+
+}
+
+.stat-card > div:last-child {
+
+    min-width: 0;
+
+}
+
+.stat-card p {
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ================= HEADER APPEARANCE ================= */
+
+.dashboard-header h2 {
+
+    letter-spacing: -0.7px;
+
+}
+
+.dashboard-header p {
+
+    line-height: 1.7;
+
+}
+
+.section-heading h3 {
+
+    letter-spacing: -0.3px;
+
+}
+
+
+/* ================= BUTTON IMPROVEMENTS ================= */
+
+.new-task-btn,
+.add-task-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    background: linear-gradient(
+
+        135deg,
+
+        #00D9A5,
+
+        #00BFA5
+
+    );
+
+}
+
+.new-task-btn:active,
+.add-task-btn:active {
+
+    transform: scale(0.97);
+
+}
+
+.fullscreen-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+}
+
+
+/* ================= TASK CARD IMPROVEMENTS ================= */
+
+.task-card {
+
+    transition:
+
+        transform 0.25s ease,
+
+        border-color 0.25s ease,
+
+        box-shadow 0.25s ease;
+
+}
+
+.task-card:hover {
+
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
+
+}
+
+.task-actions button {
+
+    flex-shrink: 0;
+
+}
+
+.task-category,
+.task-priority,
+.task-deadline {
+
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ================= FORM IMPROVEMENTS ================= */
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+
+    transition:
+
+        border-color 0.25s ease,
+
+        box-shadow 0.25s ease;
+
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px rgba(0, 217, 165, 0.08);
+
+}
+
+
+/* ================= EMPTY STATE ================= */
+
+.empty-state {
+
+    padding: 40px 15px;
+
+}
+
+.empty-state i {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 78px;
+    height: 78px;
+
+    background: rgba(0, 217, 165, 0.07);
+
+    border: 1px solid rgba(0, 217, 165, 0.1);
+
+    border-radius: 20px;
+
+    font-size: 32px;
+
+    opacity: 1;
+
+}
+
+.empty-state h3 {
+
+    margin-top: 8px;
+
+}
+
+.empty-state p {
+
+    line-height: 1.7;
+
+}
+
+
+/* ================= SCROLLBAR ================= */
+
+* {
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #344454 var(--background);
+
+}
+
+
+/* ================= TOAST IMPROVEMENTS ================= */
+
+.toast-container {
+
+    pointer-events: none;
+
+    max-width: calc(100vw - 30px);
+
+}
+
+.toast {
+
+    pointer-events: auto;
+
+    overflow-wrap: anywhere;
+
+    animation: toastEntrance 0.3s ease both;
+
+}
+
+.toast span {
+
+    min-width: 0;
+
+}
+
+@keyframes toastEntrance {
+
+    from {
+
+        opacity: 0;
+        transform: translateY(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ================= MOBILE SIDEBAR CLOSE ================= */
+
+.sidebar-close {
+
+    display: none;
+
+    position: absolute;
+
+    top: 15px;
+    right: 12px;
+
+    width: 32px;
+    height: 32px;
+
+    background: var(--surface);
+    color: var(--muted);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    font-size: 16px;
+
+    align-items: center;
+    justify-content: center;
+
+}
+
+.sidebar-close:hover {
+
+    color: var(--danger);
+
+    border-color: var(--danger);
+
+}
+
+
+/* ================= MOBILE OVERLAY ================= */
+
+.sidebar-overlay {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.6);
+
+    z-index: 900;
+
+}
+
+body.mobile-menu-open {
+
+    overflow: hidden;
+
+}
+
+
+/* ================= KEYBOARD ACCESSIBILITY ================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==================================================
+                   LARGE DESKTOP LAYOUT
+================================================== */
+
+@media (min-width: 1600px) {
+
+    .main-content {
+
+        padding: 35px;
+
+    }
+
+    .dashboard-grid {
+
+        grid-template-columns:
+
+            minmax(0, 1.8fr)
+
+            minmax(0, 1fr);
+
+    }
+
+}
+
+
+/* ==================================================
+                   MEDIUM DESKTOP LAYOUT
+================================================== */
+
+@media (max-width: 1300px) {
+
+    .main-content {
+
+        padding: 24px;
+
+    }
+
+    .statistics {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+
+    }
+
+    .analytics-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* ==================================================
+                       TABLET LAYOUT
+================================================== */
+
+@media (max-width: 1100px) {
+
+    .dashboard-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .right-column {
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .motivation-card {
+
+        grid-column: 1 / -1;
+
+    }
+
+}
+
+
+/* ==================================================
+                       MOBILE LAYOUT
+================================================== */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+
+        width: min(280px, 85vw);
+
+        height: 100vh;
+
+        height: 100dvh;
+
+        transform: translateX(-100%);
+
+        transition: transform 0.3s ease;
+
+        z-index: 1000;
+
+    }
+
+    .sidebar.open {
+
+        transform: translateX(0);
+
+    }
+
+    .sidebar .logo {
+
+        margin-top: 35px;
+
+    }
+
+    .sidebar-close {
+
+        display: inline-flex;
+
+    }
+
+    .sidebar-overlay:not([hidden]) {
+
+        display: block;
+
+    }
+
+    .main-content {
+
+        width: 100%;
+
+        margin-left: 0;
+
+        padding: 18px;
+
+    }
+
+    .menu-toggle {
+
+        display: inline-flex;
+
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
+    }
+
+    .dashboard-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 16px;
+
+        margin-bottom: 22px;
+
+    }
+
+    .header-left {
+
+        flex-wrap: nowrap;
+
+        width: 100%;
+
+        gap: 12px;
+
+    }
+
+    .header-right {
+
+        width: 100%;
+
+        flex-wrap: wrap;
+
+        gap: 10px;
+
+    }
+
+    .dashboard-header h2 {
+
+        font-size: 23px;
+
+    }
+
+    .current-date {
+
+        flex: 1 1 100%;
+
+        font-size: 12px;
+
+    }
+
+    .new-task-btn {
+
+        flex: 1;
+
+    }
+
+    .statistics {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+    }
+
+    .analytics-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .analytics-card:last-child {
+
+        grid-column: auto;
+
+    }
+
+    .right-column {
+
+        display: flex;
+
+        flex-direction: column;
+
+    }
+
+    .task-controls {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .search-box {
+
+        grid-column: 1 / -1;
+
+    }
+
+}
+
+
+/* ==================================================
+                     SMALL MOBILE
+================================================== */
+
+@media (max-width: 480px) {
+
+    .main-content {
+
+        padding: 12px;
+
+    }
+
+    .statistics {
+
+        gap: 10px;
+
+        margin-bottom: 18px;
+
+    }
+
+    .stat-card {
+
+        padding: 13px 10px;
+
+        gap: 8px;
+
+    }
+
+    .stat-icon {
+
+        width: 33px;
+
+        height: 33px;
+
+        font-size: 14px;
+
+    }
+
+    .stat-card p {
+
+        font-size: 10px;
+
+    }
+
+    .stat-card h2 {
+
+        font-size: 23px;
+
+    }
+
+    .progress-section,
+    .analytics-section,
+    .task-form-section,
+    .task-list-section,
+    .calendar-section,
+    .upcoming-section,
+    .motivation-card {
+
+        padding: 15px;
+
+        border-radius: 11px;
+
+    }
+
+    .analytics-grid {
+
+        gap: 12px;
+
+    }
+
+    .analytics-card {
+
+        padding: 15px;
+
+    }
+
+    .deadline-statistics {
+
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+    }
+
+    .dashboard-grid,
+    .task-column,
+    .right-column {
+
+        gap: 16px;
+
+    }
+
+    .form-row,
+    .task-controls {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+
+        font-size: 16px;
+
+    }
+
+    .search-box input {
+
+        font-size: 16px;
+
+    }
+
+    .task-card {
+
+        padding: 12px;
+
+    }
+
+    .task-card-main {
+
+        gap: 9px;
+
+    }
+
+    .task-title {
+
+        font-size: 13px;
+
+    }
+
+    .task-meta {
+
+        padding-left: 0;
+
+        gap: 6px;
+
+    }
+
+    .task-actions {
+
+        gap: 5px;
+
+    }
+
+    .edit-task-btn,
+    .delete-task-btn {
+
+        width: 32px;
+
+        height: 36px;
+
+    }
+
+    .task-checkbox {
+
+        width: 23px;
+
+        height: 23px;
+
+    }
+
+    .calendar-day {
+
+        font-size: 11px;
+
+    }
+
+    .calendar-days {
+
+        gap: 4px;
+
+    }
+
+    .toast-container {
+
+        right: 15px;
+
+        bottom: 15px;
+
+        left: 15px;
+
+    }
+
+    .toast {
+
+        min-width: 0;
+
+        max-width: 100%;
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* ================= VERY SMALL MOBILE DEVICES ================= */
+
+@media (max-width: 340px) {
+
+    .statistics {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .task-card-main {
+
+        flex-wrap: wrap;
+
+    }
+
+    .task-actions {
+
+        margin-left: auto;
+
+    }
+
+    .completion-chart {
+
+        width: 130px;
+
+        height: 130px;
+
+    }
+
+    .completion-chart-inner {
+
+        width: 108px;
+
+        height: 108px;
+
+    }
+
+}
+
+
+/* ================= DESKTOP MENU RESET ================= */
+
+@media (min-width: 769px) {
+
+    body.mobile-menu-open {
+
+        overflow: auto;
+
+    }
+
+}
+
+
+/* ================= TOUCH DEVICE IMPROVEMENTS ================= */
+
+@media (hover: none) {
+
+    .task-card:hover,
+    .stat-card:hover,
+    .upcoming-task:hover,
+    .new-task-btn:hover,
+    .add-task-btn:hover {
+
+        transform: none;
+
+    }
+
+}
+
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
